@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ukzz — Official App Directory (ukzz.in)</title>
+  <meta name="description" content="Discover all Ukzz offline-first apps: CradleCup, AmountBook, and DeskNote." />
+  <meta property="og:title" content="Ukzz — Official App Directory (ukzz.in)" />
+  <meta property="og:description" content="Discover all Ukzz offline-first apps: CradleCup, AmountBook, and DeskNote." />
+  <meta property="og:url" content="https://ukzz.in/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://ukzz.in/" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --bg-mesh-1: rgba(20, 184, 166, 0.14);
+      --bg-mesh-2: rgba(139, 92, 246, 0.13);
+      --bg-mesh-3: rgba(245, 158, 11, 0.10);
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --surface-hover: rgba(255, 255, 255, 0.98);
+      --text: #090d16;
+      --muted: #526077;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --teal: #0d9488;
+      --teal-glow: rgba(20, 184, 166, 0.25);
+      --purple: #7c3aed;
+      --amber: #d97706;
+      --indigo: #4f46e5;
+      --warn-bg: rgba(245, 158, 11, 0.10);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #92400e;
+      --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.07), 0 0 1px 1px rgba(15, 23, 42, 0.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #030305;
+        --bg-mesh-1: rgba(20, 184, 166, 0.17);
+        --bg-mesh-2: rgba(139, 92, 246, 0.17);
+        --bg-mesh-3: rgba(245, 158, 11, 0.12);
+        --surface: rgba(16, 17, 23, 0.74);
+        --surface-solid: #0f1016;
+        --surface-hover: rgba(24, 26, 35, 0.92);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --teal: #2dd4bf;
+        --teal-glow: rgba(45, 212, 191, 0.22);
+        --purple: #a78bfa;
+        --amber: #fbbf24;
+        --indigo: #818cf8;
+        --warn-bg: rgba(245, 158, 11, 0.09);
+        --warn-border: rgba(251, 191, 36, 0.28);
+        --warn-text: #fde68a;
+        --shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 8%, var(--bg-mesh-1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 12%, var(--bg-mesh-2) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, var(--bg-mesh-3) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .navbar {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 18px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-orb {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #14b8a6 0%, #8b5cf6 55%, #f59e0b 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 16px var(--teal-glow);
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-pills a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    .nav-pills a:hover { color: var(--text); background: rgba(125, 125, 150, 0.1); }
+    .nav-pills a.active {
+      color: var(--text);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: rgba(20, 184, 166, 0.12);
+      border: 1px solid rgba(20, 184, 166, 0.28);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .pill-tag.amber { color: var(--amber); background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.28); }
+    .pill-tag.indigo { color: var(--indigo); background: rgba(99, 102, 241, 0.12); border-color: rgba(99, 102, 241, 0.28); }
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, var(--text) 35%, var(--muted) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { color: var(--muted); font-size: 1.05rem; max-width: 660px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -6px var(--teal-glow);
+    }
+    .btn-ghost {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-bottom: 24px; }
+    .bento-card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .bento-card:hover { transform: translateY(-3px); border-color: var(--border-strong); background: var(--surface-hover); }
+    .span-12 { grid-column: span 12; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    @media (max-width: 768px) { .span-6, .span-4 { grid-column: span 12; } .hero { padding: 28px 22px; } }
+    .app-icon-box { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; margin-bottom: 16px; font-size: 1.35rem; }
+    .icon-teal { background: rgba(20, 184, 166, 0.14); color: var(--teal); border: 1px solid rgba(20, 184, 166, 0.28); }
+    .icon-amber { background: rgba(245, 158, 11, 0.14); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.28); }
+    .icon-indigo { background: rgba(99, 102, 241, 0.14); color: var(--indigo); border: 1px solid rgba(99, 102, 241, 0.28); }
+    .icon-purple { background: rgba(139, 92, 246, 0.14); color: var(--purple); border: 1px solid rgba(139, 92, 246, 0.28); }
+    .bento-card h2 { font-size: 1.25rem; font-weight: 750; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--text); }
+    .bento-card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 16px; }
+    .bento-card p:last-child { margin-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .chip-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+    .chip-link:hover { border-color: var(--teal); color: var(--teal); }
+    .chip-link.teal { background: var(--teal); border-color: var(--teal); color: #ffffff; }
+    .chip-link.amber { background: #d97706; border-color: #d97706; color: #ffffff; }
+    .chip-link.indigo { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
+    .doc-card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 28px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .doc-card h2 { font-size: 1.15rem; font-weight: 750; margin-bottom: 10px; color: var(--text); }
+    .doc-card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
+    .doc-card p:last-child { margin-bottom: 0; }
+    .doc-card ul { padding-left: 20px; color: var(--muted); margin-bottom: 10px; }
+    .doc-card li { margin-bottom: 7px; font-size: 0.95rem; }
+    strong { color: var(--text); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: rgba(125, 125, 150, 0.12); padding: 2px 7px; border-radius: 6px; color: var(--text); }
+    details.faq-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
+    details.faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+    details.faq-item summary { cursor: pointer; font-weight: 700; font-size: 0.98rem; color: var(--text); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 1.25rem; color: var(--teal); font-weight: 700; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin-top: 10px; font-size: 0.94rem; color: var(--muted); }
+    .copy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 13px; padding: 10px 14px; margin-bottom: 10px; }
+    .copy-row span.url-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.83rem; color: var(--text); word-break: break-all; }
+    .copy-btn { cursor: pointer; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: 8px; white-space: nowrap; transition: all 0.15s ease; }
+    .copy-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .notice { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); border-radius: 18px; padding: 18px 22px; margin-bottom: 18px; font-size: 0.94rem; }
+    .notice strong { color: inherit; }
+    footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); }
+    footer a { color: var(--teal); text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <a class="brand-logo" href="index.html">
+        <span class="brand-orb">U</span>
+        <span>ukzz<span style="color:var(--teal);">.in</span></span>
+      </a>
+      <div class="nav-pills">
+        <a href="index.html" class="active">Home</a>
+        <a href="https://ukzz.in/cradlecup/" class="">CradleCup</a>
+        <a href="https://ukzz.in/amountbook/" class="">AmountBook</a>
+        <a href="https://ukzz.in/desknote/" class="">DeskNote</a>
+        <a href="about.html" class="">About</a>
+        <a href="contact.html" class="">Support</a>
+      </div>
+    </nav>
+    
+    <section class="hero">
+      <div class="pill-tag"><span class="pill-dot"></span> Ukzz App Directory &bull; ukzz.in</div>
+      <h1>One home to discover all Ukzz apps.</h1>
+      <p class="hero-sub">Welcome to <strong>Ukzz</strong>. Each of our apps has its own dedicated website, documentation, and privacy portal—explore <strong>CradleCup</strong>, <strong>AmountBook</strong>, and <strong>DeskNote</strong> below.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#apps">Browse All Apps &darr;</a>
+        <a class="btn btn-ghost" href="mailto:ukzz4u@gmail.com?subject=Ukzz%20App%20Support">Support (ukzz4u@gmail.com)</a>
+      </div>
+    </section>
+
+    <div class="bento-grid" id="apps">
+      <div class="bento-card span-4">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
+            <div class="app-icon-box icon-teal" style="margin-bottom:0;">🍼</div>
+            <span class="pill-tag" style="margin-bottom:0;">ukzz.in/cradlecup</span>
+          </div>
+          <h2>CradleCup</h2>
+          <p>Offline-first baby feeding, pumping, and 4°C/0°C milk stash tracker with animated bottle goal gauges, smart shorthand paste, and instant JSON/PDF exports.</p>
+        </div>
+        <div class="chip-row">
+          <a class="chip-link teal" href="https://ukzz.in/cradlecup/">Visit Website &rarr;</a>
+          <a class="chip-link" href="https://ukzz.in/cradlecup/privacy.html">Privacy</a>
+        </div>
+      </div>
+
+      <div class="bento-card span-4">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
+            <div class="app-icon-box icon-amber" style="margin-bottom:0;">📒</div>
+            <span class="pill-tag amber" style="margin-bottom:0;">ukzz.in/amountbook</span>
+          </div>
+          <h2>AmountBook</h2>
+          <p>Fast, offline personal expense, ledger, and cashflow record book designed for clear daily accounting, instant totals, and portable backups.</p>
+        </div>
+        <div class="chip-row">
+          <a class="chip-link amber" href="https://ukzz.in/amountbook/">Visit Website &rarr;</a>
+          <a class="chip-link" href="mailto:ukzz4u@gmail.com?subject=AmountBook%20Support">Support</a>
+        </div>
+      </div>
+
+      <div class="bento-card span-4">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
+            <div class="app-icon-box icon-indigo" style="margin-bottom:0;">📝</div>
+            <span class="pill-tag indigo" style="margin-bottom:0;">ukzz.in/desknote</span>
+          </div>
+          <h2>DeskNote</h2>
+          <p>Clean, distraction-free scratchpad and quick notes workspace built to capture thoughts, lists, and ideas locally with zero clutter.</p>
+        </div>
+        <div class="chip-row">
+          <a class="chip-link indigo" href="https://ukzz.in/desknote/">Visit Website &rarr;</a>
+          <a class="chip-link" href="mailto:ukzz4u@gmail.com?subject=DeskNote%20Support">Support</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento-grid">
+      <div class="bento-card span-4">
+        <div class="app-icon-box icon-teal">🔒</div>
+        <h2>100% Local Privacy</h2>
+        <p>Every Ukzz app stores data strictly on your own device—no forced sign-ins, no ads, and no background trackers.</p>
+      </div>
+      <div class="bento-card span-4">
+        <div class="app-icon-box icon-purple">🌙</div>
+        <h2>Modern 2027 Design</h2>
+        <p>Adaptive Light &amp; True Black OLED Dark themes engineered for fast, comfortable use day or night.</p>
+      </div>
+      <div class="bento-card span-4">
+        <div class="app-icon-box icon-amber">📤</div>
+        <h2>Independent Sites</h2>
+        <p>Each app maintains its own dedicated portal so updates, FAQs, and policy links stay cleanly organized.</p>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 <strong>Ukzz</strong> (<a href="https://ukzz.in/">ukzz.in</a>) &bull; Support: <a href="mailto:ukzz4u@gmail.com">ukzz4u@gmail.com</a></p>
+      <p style="margin-top:8px;"><a href="index.html">Home</a> &bull; <a href="https://ukzz.in/cradlecup/">CradleCup</a> &bull; <a href="https://ukzz.in/amountbook/">AmountBook</a> &bull; <a href="https://ukzz.in/desknote/">DeskNote</a> &bull; <a href="contact.html">Contact</a></p>
+    </footer>
+  </div>
+  
+  <script>
+    function copyUrl(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.style.borderColor = '#14b8a6';
+        btn.style.color = '#14b8a6';
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }, 1600);
+      });
+    }
+  </script>
+
+</body>
+</html>
