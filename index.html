@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ukzz — Official App Directory (ukzz.in)</title>
-  <meta name="description" content="Discover all Ukzz offline-first apps: CradleCup, AmountBook, and DeskNote." />
+  <meta name="description" content="Discover all Ukzz offline-first apps: SnapPage, CradleCup, AmountBook, and DeskNote." />
   <meta property="og:title" content="Ukzz — Official App Directory (ukzz.in)" />
-  <meta property="og:description" content="Discover all Ukzz offline-first apps: CradleCup, AmountBook, and DeskNote." />
+  <meta property="og:description" content="Discover all Ukzz offline-first apps: SnapPage, CradleCup, AmountBook, and DeskNote." />
   <meta property="og:url" content="https://ukzz.in/" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -29,6 +29,7 @@
       --purple: #7c3aed;
       --amber: #d97706;
       --indigo: #4f46e5;
+      --cyan: #0891b2;
       --warn-bg: rgba(245, 158, 11, 0.10);
       --warn-border: rgba(245, 158, 11, 0.35);
       --warn-text: #92400e;
@@ -52,6 +53,7 @@
         --purple: #a78bfa;
         --amber: #fbbf24;
         --indigo: #818cf8;
+        --cyan: #22d3ee;
         --warn-bg: rgba(245, 158, 11, 0.09);
         --warn-border: rgba(251, 191, 36, 0.28);
         --warn-text: #fde68a;
@@ -160,6 +162,7 @@
     }
     .pill-tag.amber { color: var(--amber); background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.28); }
     .pill-tag.indigo { color: var(--indigo); background: rgba(99, 102, 241, 0.12); border-color: rgba(99, 102, 241, 0.28); }
+    .pill-tag.cyan { color: var(--cyan); background: rgba(34, 211, 238, 0.12); border-color: rgba(34, 211, 238, 0.28); }
     .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
     h1 {
       font-size: clamp(1.85rem, 4vw, 2.65rem);
@@ -219,6 +222,7 @@
     .icon-amber { background: rgba(245, 158, 11, 0.14); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.28); }
     .icon-indigo { background: rgba(99, 102, 241, 0.14); color: var(--indigo); border: 1px solid rgba(99, 102, 241, 0.28); }
     .icon-purple { background: rgba(139, 92, 246, 0.14); color: var(--purple); border: 1px solid rgba(139, 92, 246, 0.28); }
+    .icon-cyan { background: rgba(34, 211, 238, 0.14); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.28); }
     .bento-card h2 { font-size: 1.25rem; font-weight: 750; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--text); }
     .bento-card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 16px; }
     .bento-card p:last-child { margin-bottom: 0; }
@@ -238,167 +242,5 @@
     .chip-link.teal { background: var(--teal); border-color: var(--teal); color: #ffffff; }
     .chip-link.amber { background: #d97706; border-color: #d97706; color: #ffffff; }
     .chip-link.indigo { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
-    .doc-card {
-      background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 28px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-    .doc-card h2 { font-size: 1.15rem; font-weight: 750; margin-bottom: 10px; color: var(--text); }
-    .doc-card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
-    .doc-card p:last-child { margin-bottom: 0; }
-    .doc-card ul { padding-left: 20px; color: var(--muted); margin-bottom: 10px; }
-    .doc-card li { margin-bottom: 7px; font-size: 0.95rem; }
+    .chip-link.cyan { background: #0284c7; border-color: #0284c7; color: #ffffff; }
     strong { color: var(--text); }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: rgba(125, 125, 150, 0.12); padding: 2px 7px; border-radius: 6px; color: var(--text); }
-    details.faq-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
-    details.faq-item:last-child { border-bottom: none; padding-bottom: 0; }
-    details.faq-item summary { cursor: pointer; font-weight: 700; font-size: 0.98rem; color: var(--text); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    details.faq-item summary::-webkit-details-marker { display: none; }
-    details.faq-item summary::after { content: "+"; font-size: 1.25rem; color: var(--teal); font-weight: 700; }
-    details.faq-item[open] summary::after { content: "−"; }
-    details.faq-item p { margin-top: 10px; font-size: 0.94rem; color: var(--muted); }
-    .copy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 13px; padding: 10px 14px; margin-bottom: 10px; }
-    .copy-row span.url-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.83rem; color: var(--text); word-break: break-all; }
-    .copy-btn { cursor: pointer; border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: 8px; white-space: nowrap; transition: all 0.15s ease; }
-    .copy-btn:hover { border-color: var(--teal); color: var(--teal); }
-    .notice { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); border-radius: 18px; padding: 18px 22px; margin-bottom: 18px; font-size: 0.94rem; }
-    .notice strong { color: inherit; }
-    footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); }
-    footer a { color: var(--teal); text-decoration: none; font-weight: 600; }
-</style>
-</head>
-<body>
-  <div class="container">
-    <nav class="navbar">
-      <a class="brand-logo" href="index.html">
-        <span class="brand-orb">U</span>
-        <span>ukzz<span style="color:var(--teal);">.in</span></span>
-      </a>
-      <div class="nav-pills">
-        <a href="index.html" class="active">Home</a>
-        <a href="https://ukzz.in/cradlecup/" class="">CradleCup</a>
-        <a href="https://ukzz.in/amountbook/" class="">AmountBook</a>
-        <a href="https://ukzz.in/desknote/" class="">DeskNote</a>
-        <a href="about.html" class="">About</a>
-        <a href="contact.html" class="">Support</a>
-      </div>
-    </nav>
-    
-    <section class="hero">
-      <div class="pill-tag"><span class="pill-dot"></span> Ukzz App Directory &bull; ukzz.in</div>
-      <h1>One home to discover all Ukzz apps.</h1>
-      <p class="hero-sub">Welcome to <strong>Ukzz</strong>. Each of our apps has its own dedicated website, documentation, and privacy portal—explore <strong>CradleCup</strong>, <strong>AmountBook</strong>, and <strong>DeskNote</strong> below.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#apps">Browse All Apps &darr;</a>
-        <a class="btn btn-ghost" href="mailto:ukzz4u@gmail.com?subject=Ukzz%20App%20Support">Support (ukzz4u@gmail.com)</a>
-      </div>
-    </section>
-
-    <div class="bento-grid" id="apps">
-      <div class="bento-card span-4">
-        <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
-            <div class="app-icon-box icon-teal" style="margin-bottom:0;">🍼</div>
-            <span class="pill-tag" style="margin-bottom:0;">ukzz.in/cradlecup</span>
-          </div>
-          <h2>CradleCup</h2>
-          <p>Offline-first baby feeding, pumping, and 4°C/0°C milk stash tracker with animated bottle goal gauges, smart shorthand paste, and instant JSON/PDF exports.</p>
-        </div>
-        <div class="chip-row">
-          <a class="chip-link teal" href="https://ukzz.in/cradlecup/">Visit Website &rarr;</a>
-          <a class="chip-link" href="https://ukzz.in/cradlecup/privacy.html">Privacy</a>
-        </div>
-      </div>
-
-      <div class="bento-card span-4">
-        <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
-            <div class="app-icon-box icon-amber" style="margin-bottom:0;">📒</div>
-            <span class="pill-tag amber" style="margin-bottom:0;">ukzz.in/amountbook</span>
-          </div>
-          <h2>AmountBook</h2>
-          <p>Fast, offline personal expense, ledger, and cashflow record book designed for clear daily accounting, instant totals, and portable backups.</p>
-        </div>
-        <div class="chip-row">
-          <a class="chip-link amber" href="https://ukzz.in/amountbook/">Visit Website &rarr;</a>
-          <a class="chip-link" href="mailto:ukzz4u@gmail.com?subject=AmountBook%20Support">Support</a>
-        </div>
-      </div>
-
-      <div class="bento-card span-4">
-        <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;">
-            <div class="app-icon-box icon-indigo" style="margin-bottom:0;">📝</div>
-            <span class="pill-tag indigo" style="margin-bottom:0;">ukzz.in/desknote</span>
-          </div>
-          <h2>DeskNote</h2>
-          <p>Clean, distraction-free scratchpad and quick notes workspace built to capture thoughts, lists, and ideas locally with zero clutter.</p>
-        </div>
-        <div class="chip-row">
-          <a class="chip-link indigo" href="https://ukzz.in/desknote/">Visit Website &rarr;</a>
-          <a class="chip-link" href="mailto:ukzz4u@gmail.com?subject=DeskNote%20Support">Support</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="bento-grid">
-      <div class="bento-card span-4">
-        <div class="app-icon-box icon-teal">🔒</div>
-        <h2>100% Local Privacy</h2>
-        <p>Every Ukzz app stores data strictly on your own device—no forced sign-ins, no ads, and no background trackers.</p>
-      </div>
-      <div class="bento-card span-4">
-        <div class="app-icon-box icon-purple">🌙</div>
-        <h2>Modern 2027 Design</h2>
-        <p>Adaptive Light &amp; True Black OLED Dark themes engineered for fast, comfortable use day or night.</p>
-      </div>
-      <div class="bento-card span-4">
-        <div class="app-icon-box icon-amber">📤</div>
-        <h2>Independent Sites</h2>
-        <p>Each app maintains its own dedicated portal so updates, FAQs, and policy links stay cleanly organized.</p>
-      </div>
-    </div>
-
-    <footer>
-      <p>&copy; 2026 <strong>Ukzz</strong> (<a href="https://ukzz.in/">ukzz.in</a>) &bull; Support: <a href="mailto:ukzz4u@gmail.com">ukzz4u@gmail.com</a></p>
-      <p style="margin-top:8px;"><a href="index.html">Home</a> &bull; <a href="https://ukzz.in/cradlecup/">CradleCup</a> &bull; <a href="https://ukzz.in/amountbook/">AmountBook</a> &bull; <a href="https://ukzz.in/desknote/">DeskNote</a> &bull; <a href="contact.html">Contact</a></p>
-    </footer>
-  </div>
-  
-  <script>
-    function copyUrl(btn, text) {
-      navigator.clipboard.writeText(text).then(() => {
-        const orig = btn.textContent;
-        btn.textContent = 'Copied!';
-        btn.style.borderColor = '#14b8a6';
-        btn.style.color = '#14b8a6';
-        setTimeout(() => {
-          btn.textContent = orig;
-          btn.style.borderColor = '';
-          btn.style.color = '';
-        }, 1600);
-      });
-    }
-  </script>
-
-</body>
-</html>
-<article class="app-card" id="snappage">
-  <div class="card-top">
-    <div class="app-badge" aria-hidden="true">📄</div>
-    <span class="domain-pill">ukzz.in/snappage</span>
-  </div>
-  <h2>SnapPage</h2>
-  <p>
-    100% offline PDF scanner, 2-in-1 ID card stitcher, on-device OCR text extractor, and secure PDF studio with biometric vault lock, AES-256 encryption, and zero watermarks.
-  </p>
-  <div class="card-actions">
-    <a href="https://ukzz.in" class="btn-visit">Visit Website &rarr;</a>
-    <a href="https://ukzz.in" class="btn-sub">Privacy</a>
-  </div>
-</article>
